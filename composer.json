@@ -1,0 +1,20 @@
+{
+    "name": "marciopaiva/infinispan-stubs",
+    "type": "library",
+    "description": "Stubs of the infinispan PHP extension, for IDEs and static analysis.",
+    "keywords": ["infinispan", "data grid", "hot rod", "stubs", "phpstan", "psalm", "ide"],
+    "homepage": "https://github.com/marciopaiva/infinispan-stubs",
+    "license": ["MIT", "Apache-2.0"],
+    "support": {
+        "issues": "https://github.com/marciopaiva/infinispan-hotrod-rs/issues",
+        "source": "https://github.com/marciopaiva/infinispan-hotrod-rs/tree/main/php-ext"
+    },
+    "require": {
+        "php": ">=8.2"
+    },
+    "extra": {
+        "phpstan": {
+            "includes": ["extension.neon"]
+        }
+    }
+}

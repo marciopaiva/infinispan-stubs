@@ -1,0 +1,56 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+    tags: ["[0-9]*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer
+
+      - name: composer.json is valid
+        run: composer validate --strict
+
+      - name: The stub parses and declares the extension's API
+        run: |
+          php -l infinispan.stub.php
+          php -r 'require "infinispan.stub.php";
+            foreach (["Infinispan\\Client", "Infinispan\\Cache", "Infinispan\\Exception"] as $c) {
+              class_exists($c) or exit("missing $c\n");
+            }'
+
+      - name: PHPStan reads the stub through extension.neon
+        run: |
+          mkdir -p "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app"
+          cat > composer.json <<JSON
+          {
+            "repositories": [{"type": "path", "url": "$GITHUB_WORKSPACE", "options": {"versions": {"marciopaiva/infinispan-stubs": "1.0.0"}}}],
+            "require-dev": {"marciopaiva/infinispan-stubs": "*", "phpstan/phpstan": "^2", "phpstan/extension-installer": "^1"},
+            "config": {"allow-plugins": {"phpstan/extension-installer": true}}
+          }
+          JSON
+          composer install -q --no-progress
+          cat > app.php <<'PHP'
+          <?php
+          function hits(Infinispan\Client $client): ?string
+          {
+              try {
+                  return $client->cache('hits')->get('home');
+              } catch (Infinispan\ConnectionException $e) {
+                  return null;
+              }
+          }
+          PHP
+          vendor/bin/phpstan analyse --no-progress --level 9 app.php

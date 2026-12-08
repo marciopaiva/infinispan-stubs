@@ -1,0 +1,6 @@
+# Registered by phpstan/extension-installer, or included by hand. Lets
+# PHPStan read the extension's classes and functions when it runs on a
+# PHP that does not load the extension.
+parameters:
+    scanFiles:
+        - infinispan.stub.php
