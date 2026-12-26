@@ -31,7 +31,8 @@ composer require --dev "marciopaiva/infinispan-stubs:$(php -r 'echo phpversion("
 
 | Tool | What to do |
 |---|---|
-| PhpStorm, Intelephense | Nothing: they read `vendor/` |
+| PhpStorm | Nothing: it reads `vendor/` |
+| VS Code with [Intelephense](https://marketplace.visualstudio.com/items?itemName=bmewburn.vscode-intelephense-client) | Nothing: it reads `vendor/` |
 | PHPStan with [extension-installer](https://github.com/phpstan/extension-installer) | Nothing |
 | PHPStan without it | Include the file below |
 | Psalm | List the stub, as below |
